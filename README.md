@@ -46,3 +46,10 @@ usable mappings.
 - `ArpEntry(ip, mac, interface)` — frozen dataclass; `mac` is lower-cased.
 - `parse_proc_net_arp(text) -> list[ArpEntry]`
 - `parse_arp_command(text) -> list[ArpEntry]`
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
